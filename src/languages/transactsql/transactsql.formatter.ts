@@ -247,7 +247,11 @@ export const transactsql: DialectOptions = {
     reservedDataTypes: dataTypes,
     reservedFunctionNames: functions,
     nestedBlockComments: true,
-    stringTypes: [{ quote: "''-qq", prefixes: ['N'] }, '{}'],
+    stringTypes: [
+      { quote: "''-qq", prefixes: ['N'] },
+      '{}',
+      '[]', // Cluvio SQL snippets (piggy-back on Transact-SQL syntax support).
+    ],
     identTypes: [`""-qq`, '[]'],
     identChars: { first: '#@', rest: '#@$' },
     paramTypes: { named: ['@'], quoted: ['@'] },

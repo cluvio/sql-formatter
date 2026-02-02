@@ -158,7 +158,11 @@ export const redshift: DialectOptions = {
     reservedDataTypes: dataTypes,
     reservedFunctionNames: functions,
     extraParens: ['[]'],
-    stringTypes: ["''-qq"],
+    stringTypes: [
+      "''-qq",
+      '{}', // Cluvio query parameters (piggy-back on Hive & Spark variable syntax support)
+      '[]', // Cluvio SQL snippets (piggy-back on Transact-SQL syntax support).
+    ],
     identTypes: [`""-qq`],
     identChars: { first: '#' },
     paramTypes: { numbered: ['$'] },
