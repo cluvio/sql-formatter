@@ -340,6 +340,8 @@ export const snowflake: DialectOptions = {
       ':=',
       // Lambda: https://docs.snowflake.com/en/user-guide/querying-semistructured#lambda-expressions
       '->',
+      // Pipe: https://docs.snowflake.com/en/sql-reference/operators-flow
+      '->>',
     ],
     propertyAccessOperators: [':'],
   },

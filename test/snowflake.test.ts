@@ -215,6 +215,19 @@ describe('SnowflakeFormatter', () => {
     `);
   });
 
+  it('supports the pipe operator', () => {
+    expect(format(`SHOW WAREHOUSES ->> SELECT "name" FROM $1 WHERE "state" = 'STARTED';`))
+      .toBe(dedent`
+        SHOW WAREHOUSES ->>
+        SELECT
+          "name"
+        FROM
+          $1
+        WHERE
+          "state" = 'STARTED';
+      `);
+  });
+
   // Issue #883
   it('supports IDENTIFIER() syntax', () => {
     expect(format(`CREATE TABLE identifier($foo);`)).toBe(dedent`
