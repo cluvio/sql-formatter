@@ -252,7 +252,12 @@ export const clickhouse: DialectOptions = {
     lineCommentTypes: ['#', '--'],
     nestedBlockComments: false,
     underscoresInNumbers: true,
-    stringTypes: ['$$', "''-qq-bs"],
+    stringTypes: [
+      '$$',
+      "''-qq-bs",
+      '{}', // Cluvio query parameters (piggy-back on Hive & Spark variable syntax support)
+      '[]', // Cluvio SQL snippets (piggy-back on Transact-SQL syntax support).
+    ],
     identTypes: ['""-qq-bs', '``'],
     paramTypes: {
       // https://clickhouse.com/docs/sql-reference/syntax#defining-and-using-query-parameters
